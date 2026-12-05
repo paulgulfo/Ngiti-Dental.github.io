@@ -27,7 +27,7 @@ h1{font-size:clamp(34px,7vw,60px)}h2{font-size:clamp(26px,4.5vw,38px)}h3{font-si
 .ib{min-width:44px;padding:0 12px;background:transparent;border:1px solid var(--bd);color:var(--tx)}.mb{display:none}
 .pulse{position:relative}.pulse::after{content:"";position:absolute;inset:-1px;border-radius:999px;border:2px solid var(--pri);animation:ring 2.4s ease-out infinite;pointer-events:none}
 @keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.25,1.5);opacity:0}}
-.hero{padding:48px 0 56px;display:grid;gap:32px;align-items:center;overflow:hidden}
+.hero{min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);padding:12px 0 24px;display:grid;gap:24px;align-items:center;overflow:hidden}
 .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;animation:drift 14s ease-in-out infinite alternate;z-index:-1}
 .b1{width:340px;height:340px;background:var(--pri);right:-80px;top:-60px}.b2{width:260px;height:260px;background:var(--acc);left:-90px;bottom:-60px;animation-delay:-6s}
 @keyframes drift{to{transform:translate(40px,30px) scale(1.15)}}
@@ -40,7 +40,7 @@ h1{font-size:clamp(34px,7vw,60px)}h2{font-size:clamp(26px,4.5vw,38px)}h3{font-si
 .eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
 .sp{position:absolute;color:var(--acc);animation:tw 2.4s ease-in-out infinite}.sp svg{width:100%;height:100%;fill:currentColor}@keyframes tw{0%,100%{transform:scale(.3) rotate(0);opacity:.2}50%{transform:scale(1) rotate(45deg);opacity:1}}
 .bub{position:absolute;bottom:0;border-radius:50%;border:2px solid var(--pri);opacity:0;animation:rise 7s linear infinite}@keyframes rise{10%{opacity:.5}100%{transform:translateY(-360px);opacity:0}}
-.tick{overflow:hidden;background:var(--pri);color:var(--onpri);padding:14px 0;white-space:nowrap}.tick-track{display:flex;width:max-content;animation:mq 30s linear infinite;font:600 18px Fraunces,serif}.tick-group{display:flex;flex:none;gap:36px;padding-right:36px}.tick:hover .tick-track{animation-play-state:paused}@keyframes mq{to{transform:translateX(-50%)}}
+.tick{overflow:hidden;background:var(--pri);color:var(--onpri);padding:14px 0;white-space:nowrap}.tick-track{display:flex;width:max-content;animation:mq 30s linear infinite;font:600 18px Fraunces,serif}.tick-group{display:flex;flex:none;gap:36px;padding-right:36px}.tick:hover .tick-track{animation-play-state:paused}@keyframes mq{to{transform:translateX(var(--shift,-50%))}}
 .sec{padding:64px 0}.sec p.sub{color:var(--tx2);margin-top:10px;max-width:56ch}
 .grid{display:grid;gap:16px;margin-top:28px}
 .card{background:var(--surf);border:1px solid var(--bd);border-radius:18px;box-shadow:var(--sh)}
@@ -62,7 +62,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--pri)}[aria-invalid="t
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;z-index:50;animation:pop .2s}
 @media(min-width:720px){.g3{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr 1fr}.f2{grid-template-columns:1fr 1fr}}
 @media(min-width:900px){.hero{grid-template-columns:1.1fr .9fr}}
-@media(max-width:759px){.hd .wrap{gap:6px}.logo{gap:6px;font-size:18px}.logo svg{width:26px;height:26px}.hd .ib{min-width:40px;padding:0 8px}.hd .wrap>a.pri{display:none}.mb{display:inline-flex}.nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--surf);border-bottom:1px solid var(--bd);flex-direction:column;padding:8px 16px 14px}.nav.open{display:flex}.nav a{padding:12px}.hero{padding:34px 0 42px}.sec{padding:48px 0}form,.res{padding:18px}}
+@media(max-width:759px){.hd .wrap{gap:6px}.logo{gap:6px;font-size:18px}.logo svg{width:26px;height:26px}.hd .ib{min-width:40px;padding:0 8px}.hd .wrap>a.pri{display:none}.mb{display:inline-flex}.nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--surf);border-bottom:1px solid var(--bd);flex-direction:column;padding:8px 16px 14px}.nav.open{display:flex}.nav a{padding:12px}.hero{min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);padding:8px 0 16px;gap:10px}.stage{height:min(250px,60vw)}.sec{padding:48px 0}form,.res{padding:18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -168,11 +168,13 @@ function lang(){const D=T[L];document.documentElement.lang=L==='tl'?'fil':'en';
 $$('[data-i]').forEach(e=>e.textContent=D[e.dataset.i]);
 $('#lg').textContent=D.lg;$('#lg').setAttribute('aria-label',D.lga);
 $('#sv').innerHTML=[1,2,3,4,5,6].map(n=>`<article class="card svc"><svg class="i"><use href="#s${n}"/></svg><h3>${D['t'+n]}</h3><p>${D['d'+n]}</p></article>`).join('');
-const names=[1,2,3,4,5,6].map(n=>D['t'+n]),tk=names.map(x=>`<span>${x} ✦</span>`).join('');$('#tk').innerHTML=`<div class="tick-group">${tk}</div><div class="tick-group">${tk}</div>`;
+const names=[1,2,3,4,5,6].map(n=>D['t'+n]);renderTicker(names);
 const sel=$('#sv2'),v=sel.value||'0';sel.innerHTML=names.map((x,i)=>`<option value="${i}">${x}</option>`).join('');sel.value=v;
 const tm=$('#tm'),tv=tm.value||'0';tm.innerHTML=TM.map((x,i)=>`<option value="${i}">${x}</option>`).join('');tm.value=tv;
 $('#fq').innerHTML=[1,2,3].map(n=>`<details><summary>${D['q'+n]}</summary><p>${D['a'+n]}</p></details>`).join('');
 hours()}
+function renderTicker(names){const track=$('#tk'),group=`<div class="tick-group">${names.map(x=>`<span>${x} ✦</span>`).join('')}</div>`;track.innerHTML=group;const width=Math.max(1,track.firstElementChild.getBoundingClientRect().width),count=Math.max(2,Math.ceil(track.parentElement.clientWidth/width)+1);track.innerHTML=group.repeat(count);track.style.setProperty('--shift',`${-100/count}%`)}
+window.addEventListener('resize',()=>renderTicker([1,2,3,4,5,6].map(n=>T[L]['t'+n])));
 function mnl(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Manila',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));return{d:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(p.weekday),m:(+p.hour%24)*60+ +p.minute}}
 function hours(){const D=T[L],n=mnl(),o=n.d<6&&n.m>=540&&n.m<1080;
 $('#hr').innerHTML=D.days.map((d,i)=>`<div class="hr${i===n.d?' now':''}"><span>${d}</span><span>${i<6?'9:00 AM – 6:00 PM':D.cl}</span></div>`).join('');
