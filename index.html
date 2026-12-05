@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ngiti Dental</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
+<style>
+:root{--pri:#0a6c8f;--prih:#085673;--onpri:#fff;--acc:#f0645a;--bg:#f3f8fb;--surf:#fff;--tx:#0e2230;--tx2:#4c6272;--bd:#d8e4ec;--ok:#157a3d;--okb:#e3f4e8;--err:#b42318;--errb:#fde8e6;--info:#1d5fc4;--sh:0 1px 2px #0e223014,0 8px 22px #0e22300d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--pri:#4cc2e8;--prih:#7dd4f0;--onpri:#04202c;--acc:#ff8076;--bg:#0a141c;--surf:#111f2a;--tx:#e8f1f6;--tx2:#9bb0bf;--bd:#223645;--ok:#6fdc93;--okb:#16301f;--err:#ff9b91;--errb:#3a1816;--info:#8db8ff;--sh:0 1px 2px #0007;color-scheme:dark}}
+:root[data-theme="dark"]{--pri:#4cc2e8;--prih:#7dd4f0;--onpri:#04202c;--acc:#ff8076;--bg:#0a141c;--surf:#111f2a;--tx:#e8f1f6;--tx2:#9bb0bf;--bd:#223645;--ok:#6fdc93;--okb:#16301f;--err:#ff9b91;--errb:#3a1816;--info:#8db8ff;--sh:0 1px 2px #0007;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden;transition:background .3s,color .3s}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surf)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.12;letter-spacing:-.015em}
+h1{font-size:clamp(34px,7vw,60px)}h2{font-size:clamp(26px,4.5vw,38px)}h3{font-size:19px}p{margin:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--info);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto;position:relative}
+.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--surf) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
+.hd .wrap{display:flex;align-items:center;gap:10px;min-height:64px}
+.logo{display:flex;align-items:center;gap:9px;font:700 21px Fraunces,serif;text-decoration:none;margin-right:auto}.logo svg{width:30px;height:30px}
+.nav{display:flex;gap:2px}.nav a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--tx2);font-weight:500;font-size:15px;transition:color .15s,background .15s}.nav a:hover{color:var(--tx);background:var(--bg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid transparent;font:700 15px "DM Sans",sans-serif;cursor:pointer;text-decoration:none;transition:background .15s,transform .1s,border-color .15s}
+.btn:active{transform:scale(.97)}.pri{background:var(--pri);color:var(--onpri)}.pri:hover{background:var(--prih)}
+.out{background:transparent;border-color:var(--bd);color:var(--tx)}.out:hover{border-color:var(--tx2)}
+.ib{min-width:44px;padding:0 12px;background:transparent;border:1px solid var(--bd);color:var(--tx)}.mb{display:none}
+.pulse{position:relative}.pulse::after{content:"";position:absolute;inset:-1px;border-radius:999px;border:2px solid var(--pri);animation:ring 2.4s ease-out infinite;pointer-events:none}
+@keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.25,1.5);opacity:0}}
+.hero{padding:48px 0 56px;display:grid;gap:32px;align-items:center;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;animation:drift 14s ease-in-out infinite alternate;z-index:-1}
+.b1{width:340px;height:340px;background:var(--pri);right:-80px;top:-60px}.b2{width:260px;height:260px;background:var(--acc);left:-90px;bottom:-60px;animation-delay:-6s}
+@keyframes drift{to{transform:translate(40px,30px) scale(1.15)}}
+.lead{font-size:18px;color:var(--tx2);max-width:50ch;margin:18px 0 26px}.cta{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:30px}.stats b{display:block;font:700 30px Fraunces,serif;color:var(--pri)}.stats span{font-size:14px;color:var(--tx2)}
+.stage{position:relative;height:min(380px,80vw);display:grid;place-items:center}
+.tooth{width:min(250px,60vw);transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s}
+.fl{animation:float 5s ease-in-out infinite}@keyframes float{50%{transform:translateY(-14px)}}
+.tooth .shine{animation:sweep 4.5s ease-in-out infinite}@keyframes sweep{0%,55%{transform:translateX(0)}100%{transform:translateX(340px)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.sp{position:absolute;color:var(--acc);animation:tw 2.4s ease-in-out infinite}.sp svg{width:100%;height:100%;fill:currentColor}@keyframes tw{0%,100%{transform:scale(.3) rotate(0);opacity:.2}50%{transform:scale(1) rotate(45deg);opacity:1}}
+.bub{position:absolute;bottom:0;border-radius:50%;border:2px solid var(--pri);opacity:0;animation:rise 7s linear infinite}@keyframes rise{10%{opacity:.5}100%{transform:translateY(-360px);opacity:0}}
+.tick{overflow:hidden;background:var(--pri);color:var(--onpri);padding:14px 0;white-space:nowrap}.tick-track{display:flex;width:max-content;animation:mq 30s linear infinite;font:600 18px Fraunces,serif}.tick-group{display:flex;flex:none;gap:36px;padding-right:36px}.tick:hover .tick-track{animation-play-state:paused}@keyframes mq{to{transform:translateX(-50%)}}
+.sec{padding:64px 0}.sec p.sub{color:var(--tx2);margin-top:10px;max-width:56ch}
+.grid{display:grid;gap:16px;margin-top:28px}
+.card{background:var(--surf);border:1px solid var(--bd);border-radius:18px;box-shadow:var(--sh)}
+.svc{padding:22px;transition:transform .25s,border-color .25s}.svc:hover{transform:translateY(-6px);border-color:var(--pri)}.svc:hover .i{transform:rotate(-8deg) scale(1.15)}
+.svc .i{width:46px;height:46px;padding:11px;border-radius:14px;background:color-mix(in srgb,var(--pri) 14%,transparent);color:var(--pri);margin-bottom:14px;transition:transform .3s}.svc p{color:var(--tx2);font-size:15px;margin-top:6px}
+.two{display:grid;gap:24px;align-items:center}.shade{padding:26px;display:grid;gap:16px;justify-items:center;text-align:center}
+.shade svg{width:150px}input[type=range]{width:100%;accent-color:var(--pri);min-height:32px}
+.hrs{padding:22px}.hrs h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.hr{display:flex;justify-content:space-between;padding:9px 12px;border-radius:8px;font-size:15px}.hr.now{background:color-mix(in srgb,var(--pri) 14%,transparent);font-weight:700}
+.stt{display:inline-flex;align-items:center;gap:7px;font:700 14px "DM Sans",sans-serif;padding:3px 12px;border-radius:999px}.stt::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.stt.o{background:var(--okb);color:var(--ok)}.stt.o::before{animation:dot 1.6s infinite}.stt.c{background:var(--errb);color:var(--err)}@keyframes dot{0%{box-shadow:0 0 0 0 currentColor}80%,100%{box-shadow:0 0 0 8px transparent}}
+details{border-bottom:1px solid var(--bd);padding:16px 0}summary{cursor:pointer;font-weight:700}details p{color:var(--tx2);margin-top:8px;max-width:62ch}details[open] p{animation:fd .3s}@keyframes fd{from{opacity:0;transform:translateY(-4px)}}
+form{padding:24px;display:grid;gap:14px}label{display:grid;gap:6px;font-weight:700;font-size:14px}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:16px "DM Sans",sans-serif}textarea{min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--pri)}[aria-invalid="true"]{border-color:var(--err)}
+.e{color:var(--err);font-size:13px;font-weight:500}.f2{display:grid;gap:14px}
+.res{padding:24px;display:grid;gap:12px;animation:pop .35s ease}.res[hidden]{display:none}.res textarea{min-height:110px}@keyframes pop{from{opacity:0;transform:scale(.96)}}
+.ck{width:44px;height:44px;border-radius:50%;background:var(--okb);color:var(--ok);display:grid;place-items:center}.ck path{stroke-dasharray:30;stroke-dashoffset:30;animation:dr .6s .15s forwards}@keyframes dr{to{stroke-dashoffset:0}}
+.ft{border-top:1px solid var(--bd);padding:28px 0 44px;color:var(--tx2);font-size:14px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;z-index:50;animation:pop .2s}
+@media(min-width:720px){.g3{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr 1fr}.f2{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.hero{grid-template-columns:1.1fr .9fr}}
+@media(max-width:759px){.hd .wrap{gap:6px}.logo{gap:6px;font-size:18px}.logo svg{width:26px;height:26px}.hd .ib{min-width:40px;padding:0 8px}.hd .wrap>a.pri{display:none}.mb{display:inline-flex}.nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--surf);border-bottom:1px solid var(--bd);flex-direction:column;padding:8px 16px 14px}.nav.open{display:flex}.nav a{padding:12px}.hero{padding:34px 0 42px}.sec{padding:48px 0}form,.res{padding:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg hidden><defs>
+<path id="tp" d="M100 38C80 22 40 20 34 62c-4 30 14 50 18 84 3 30 10 58 24 58 14 0 14-34 24-34s10 34 24 34c14 0 21-28 24-58 4-34 22-54 18-84-6-42-46-40-66-24z"/>
+<symbol id="s1" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></symbol>
+<symbol id="s2" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="s3" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="6" rx="3"/><path d="M8 9v6M12 9v6M16 9v6"/></symbol>
+<symbol id="s4" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/></symbol>
+<symbol id="s5" viewBox="0 0 24 24"><path d="M12 3v8M9 8l3 3 3-3M7 21c-1-6-2-9 0-12M17 21c1-6 2-9 0-12"/></symbol>
+<symbol id="s6" viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M5 21c1-4 4-6 7-6s6 2 7 6"/></symbol>
+<symbol id="mn" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="th" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></symbol>
+</defs></svg>
+
+<header class="hd"><div class="wrap">
+<a class="logo" href="#top" aria-label="Ngiti Dental"><svg viewBox="0 0 200 220" aria-hidden="true"><use href="#tp" fill="var(--pri)"/></svg>Ngiti Dental</a>
+<nav class="nav" id="nav" aria-label="Main"><a href="#services" data-i="n1"></a><a href="#hours" data-i="n2"></a><a href="#faq" data-i="n3"></a></nav>
+<button class="btn ib" id="lg"></button>
+<button class="btn ib" id="th" aria-label="Toggle light and dark mode"><svg class="i"><use href="#th"/></svg></button>
+<a class="btn pri" href="#book" data-i="n4"></a>
+<button class="btn ib mb" id="mb" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg class="i"><use href="#mn"/></svg></button>
+</div></header>
+
+<main id="top">
+<section class="wrap hero">
+<span class="blob b1"></span><span class="blob b2"></span>
+<div><h1 data-i="h1"></h1><p class="lead" data-i="lead"></p>
+<div class="cta"><a class="btn pri pulse" href="#book" data-i="c1"></a><a class="btn out" href="#services" data-i="c2"></a></div>
+<div class="stats"><div><b data-n="6">0</b><span data-i="st1"></span></div><div><b data-n="9">0</b><span data-i="st2"></span></div><div><b data-n="6">0</b><span data-i="st3"></span></div></div></div>
+<div class="stage" id="stage" aria-hidden="true">
+<div class="fl"><svg class="tooth" viewBox="0 0 200 240"><clipPath id="tc"><use href="#tp"/></clipPath>
+<use href="#tp" fill="var(--tooth,#fff)" stroke="var(--pri)" stroke-width="5" stroke-linejoin="round"/>
+<g clip-path="url(#tc)"><g class="shine"><rect x="-90" y="0" width="34" height="240" fill="#fff" opacity=".65" transform="skewX(-18)"/></g></g>
+<ellipse class="eye" cx="78" cy="98" rx="6" ry="8" fill="#0e2230"/><ellipse class="eye" cx="122" cy="98" rx="6" ry="8" fill="#0e2230"/>
+<path d="M82 124c10 14 26 14 36 0" fill="none" stroke="#0e2230" stroke-width="5" stroke-linecap="round"/>
+<circle cx="64" cy="118" r="8" fill="#f0645a" opacity=".35"/><circle cx="136" cy="118" r="8" fill="#f0645a" opacity=".35"/></svg></div>
+</div>
+</section>
+
+<div class="tick" aria-hidden="true"><div class="tick-track" id="tk"></div></div>
+
+<section class="sec" id="services"><div class="wrap"><h2 data-i="sh"></h2><p class="sub" data-i="sp"></p><div class="grid g3" id="sv"></div></div></section>
+
+<section class="sec" style="background:var(--surf);border-block:1px solid var(--bd)"><div class="wrap two">
+<div><h2 data-i="vh"></h2><p class="sub" data-i="vp"></p></div>
+<div class="card shade"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#tp" fill="var(--tooth,#fff)" stroke="var(--pri)" stroke-width="5" stroke-linejoin="round"/></svg>
+<label for="rg" style="width:100%"><span><span data-i="vl"></span> <b id="vn">3</b>/5</span><input id="rg" type="range" min="1" max="5" value="2"></label></div>
+</div></section>
+
+<section class="sec" id="hours"><div class="wrap two">
+<div><h2 data-i="ho"></h2><p class="sub" data-i="hn"></p></div>
+<div class="card hrs"><h3><span data-i="ho"></span> <span class="stt" id="stt"></span></h3><div id="hr" style="margin-top:12px"></div></div>
+</div></section>
+
+<section class="sec" id="faq" style="padding-top:0"><div class="wrap"><h2 data-i="fh"></h2><div style="margin-top:18px" id="fq"></div></div></section>
+
+<section class="sec" id="book" style="background:var(--surf);border-top:1px solid var(--bd)"><div class="wrap two" style="align-items:start">
+<div><h2 data-i="bh"></h2><p class="sub" data-i="bp"></p></div>
+<div>
+<form class="card" id="bf" novalidate>
+<label for="nm"><span data-i="f1"></span><input id="nm" name="nm" autocomplete="name"><span class="e" id="e-nm" role="alert"></span></label>
+<div class="f2"><label for="ph"><span data-i="f2"></span><input id="ph" name="ph" type="tel" inputmode="tel" placeholder="09171234567" autocomplete="tel"><span class="e" id="e-ph" role="alert"></span></label>
+<label for="sv2"><span data-i="f3"></span><select id="sv2" name="sv"></select></label></div>
+<div class="f2"><label for="dt"><span data-i="f4"></span><input id="dt" name="dt" type="date"><span class="e" id="e-dt" role="alert"></span></label>
+<label for="tm"><span data-i="f5"></span><select id="tm" name="tm"></select></label></div>
+<label for="nt"><span data-i="f6"></span><textarea id="nt" name="nt"></textarea></label>
+<button class="btn pri" data-i="f7"></button>
+</form>
+<div class="card res" id="rs" hidden aria-live="polite"><span class="ck"><svg class="i" viewBox="0 0 24 24"><path d="m6 12 4 4 8-9"/></svg></span><h3 data-i="r1"></h3><p data-i="r2" style="color:var(--tx2)"></p><textarea id="rt" readonly aria-label="Message"></textarea><a class="btn pri" id="em" href="mailto:ngitidental@gmail.com" data-i="r4"></a><button class="btn out" id="cp" data-i="r3"></button></div>
+</div></div></section>
+</main>
+<footer class="ft"><div class="wrap" data-i="ft"></div></footer>
+<div id="toast" role="status" hidden></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T={en:{n1:'Services',n2:'Hours',n3:'FAQ',n4:'Book a visit',h1:'A healthier smile starts with a gentle visit.',lead:'Thoughtful dental care for a brighter, healthier smile. Explore our services and request your preferred visit.',c1:'Book a visit',c2:'See services',st1:'days a week',st2:'hours open daily',st3:'treatments',
+sh:'Care for every smile',sp:'Tell us what you need and we will explain your options before any treatment.',
+t1:'Check-up and cleaning',d1:'Exam, scaling and polishing to keep teeth and gums healthy.',t2:'Fillings',d2:'Repair cavities with tooth-colored material.',t3:'Braces',d3:'Straighten teeth with metal or clear options.',t4:'Whitening',d4:'Lift stains from coffee, tea and years of use.',t5:'Root canal',d5:'Save a badly infected tooth and stop the pain.',t6:'Kids’ dentistry',d6:'Gentle visits that help children feel at ease.',
+vh:'Preview your shade',vp:'Slide to see how a lighter shade could look. This is only a preview. Your dentist will advise what is possible.',vl:'Shade',
+ho:'Clinic hours',hn:'Plan your visit around our clinic schedule.',open:'Open now',shut:'Closed now',cl:'Closed',
+fh:'Questions',q1:'Does a check-up hurt?',a1:'A routine check-up should not hurt. Tell us if you feel any discomfort and we will pause.',q2:'How often should I visit?',a2:'Most people do well with a check-up and cleaning every six months, but your dentist may suggest a different schedule.',q3:'Is my booking confirmed right away?',a3:'No. Prepare your request to open a ready-to-send email draft. Review it and send it from your email app.',
+bh:'Request an appointment',bp:'Fill in the form and we will prepare your request.',f1:'Full name',f2:'Mobile number',f3:'Service',f4:'Preferred date',f5:'Preferred time',f6:'Notes (optional)',f7:'Prepare request',e1:'Enter your full name.',e2:'Use a PH mobile number, e.g. 09171234567.',e3:'Pick a date from today onward.',e4:'The clinic is closed on Sundays.',
+r1:'Your request is ready',r2:'Not sent yet. Open the email draft, review your details, and send it to the clinic.',r3:'Copy message',r4:'Email the clinic',notePrefix:'Notes:',ok:'Message copied.',sel:'Selected. Press Ctrl+C to copy.',msg:'Hello, I would like to book {s} on {d} at {t}. Name: {n}. Mobile: {p}.',
+ft:'Ngiti Dental · Care for every smile.',lg:'TL',lga:'Ilipat sa Tagalog',days:['Mon','Tue','Wed','Thu','Fri','Sat','Sun']},
+tl:{n1:'Services',n2:'Oras',n3:'FAQ',n4:'Mag-book',h1:'Magsisimula ang malusog na ngiti sa maayos at magaan na pagbisita.',lead:'Maingat na pangangalaga para sa mas malusog at mas maliwanag na ngiti. Tingnan ang aming mga serbisyo at piliin ang nais na araw ng pagbisita.',c1:'Mag-book ng visit',c2:'Tingnan ang services',st1:'araw bawat linggo',st2:'oras na bukas araw-araw',st3:'uri ng gamutan',
+sh:'Alaga para sa bawat ngiti',sp:'Sabihin kung ano ang kailangan mo at ipapaliwanag namin ang mga opsyon bago ang anumang gamutan.',
+t1:'Check-up at paglilinis',d1:'Pagsusuri, paglilinis ng tartar at pagpapakintab para maging malusog ang ngipin at gilagid.',t2:'Pasta',d2:'Ayusin ang butas ng ngipin gamit ang pasta na kakulay ng ngipin.',t3:'Braces',d3:'Ayusin ang pagkakahanay ng ngipin gamit ang metal o clear na braces.',t4:'Pagpapaputi',d4:'Alisin ang mantsa mula sa kape, tsaa at mahabang panahon ng paggamit.',t5:'Root canal',d5:'Isalba ang ngiping may malalang impeksyon at tapusin ang sakit.',t6:'Dentista para sa bata',d6:'Magaang pagbisita para maging panatag ang mga bata.',
+vh:'Silipin ang shade',vp:'I-slide para makita kung paano ang mas maputing shade. Preview lang ito. Ang dentista mo ang magsasabi kung ano ang posible.',vl:'Shade',
+ho:'Oras ng clinic',hn:'Planuhin ang pagbisita ayon sa iskedyul ng clinic.',open:'Bukas ngayon',shut:'Sarado ngayon',cl:'Sarado',
+fh:'Mga tanong',q1:'Masakit ba ang check-up?',a1:'Hindi dapat masakit ang regular na check-up. Sabihin kung may nararamdamang hirap at hihinto kami.',q2:'Gaano kadalas dapat bumisita?',a2:'Karamihan ay sapat na ang check-up at linis kada anim na buwan, pero puwedeng magmungkahi ng ibang iskedyul ang dentista mo.',q3:'Kumpirmado na ba agad ang booking ko?',a3:'Hindi. Ihanda ang request para magbukas ang email draft. Suriin ito at ipadala gamit ang email app mo.',
+bh:'Humiling ng appointment',bp:'Punan ang form at ihahanda namin ang request mo.',f1:'Buong pangalan',f2:'Mobile number',f3:'Serbisyo',f4:'Gustong petsa',f5:'Gustong oras',f6:'Mga tala (opsyonal)',f7:'Ihanda ang request',e1:'Ilagay ang buong pangalan.',e2:'Gumamit ng PH mobile number, hal. 09171234567.',e3:'Pumili ng petsa mula ngayon pataas.',e4:'Sarado ang clinic tuwing Linggo.',
+r1:'Handa na ang request mo',r2:'Hindi pa naipapadala. Buksan ang email draft, suriin ang detalye, at ipadala ito sa clinic.',r3:'Kopyahin ang mensahe',r4:'I-email ang clinic',notePrefix:'Mga tala:',ok:'Nakopya ang mensahe.',sel:'Napili na. Pindutin ang Ctrl+C para kopyahin.',msg:'Hello, gusto kong mag-book ng {s} sa {d} ng {t}. Pangalan: {n}. Mobile: {p}.',
+ft:'Ngiti Dental · Alaga para sa bawat ngiti.',lg:'EN',lga:'Switch to English',days:['Lunes','Martes','Miyerkules','Huwebes','Biyernes','Sabado','Linggo']}};
+let L='en';try{L=localStorage.getItem('ng:l')||(/^(fil|tl)/i.test(navigator.language)?'tl':'en')}catch(e){}
+const TM=['9:00 AM','10:00 AM','11:00 AM','1:00 PM','2:00 PM','3:00 PM','4:00 PM','5:00 PM'];
+const SH=['#e6d49a','#efe0b0','#f5ebcf','#fbf5e6','#ffffff'];
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2600)}
+
+function lang(){const D=T[L];document.documentElement.lang=L==='tl'?'fil':'en';
+$$('[data-i]').forEach(e=>e.textContent=D[e.dataset.i]);
+$('#lg').textContent=D.lg;$('#lg').setAttribute('aria-label',D.lga);
+$('#sv').innerHTML=[1,2,3,4,5,6].map(n=>`<article class="card svc"><svg class="i"><use href="#s${n}"/></svg><h3>${D['t'+n]}</h3><p>${D['d'+n]}</p></article>`).join('');
+const names=[1,2,3,4,5,6].map(n=>D['t'+n]),tk=names.map(x=>`<span>${x} ✦</span>`).join('');$('#tk').innerHTML=`<div class="tick-group">${tk}</div><div class="tick-group">${tk}</div>`;
+const sel=$('#sv2'),v=sel.value||'0';sel.innerHTML=names.map((x,i)=>`<option value="${i}">${x}</option>`).join('');sel.value=v;
+const tm=$('#tm'),tv=tm.value||'0';tm.innerHTML=TM.map((x,i)=>`<option value="${i}">${x}</option>`).join('');tm.value=tv;
+$('#fq').innerHTML=[1,2,3].map(n=>`<details><summary>${D['q'+n]}</summary><p>${D['a'+n]}</p></details>`).join('');
+hours()}
+function mnl(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Manila',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));return{d:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(p.weekday),m:(+p.hour%24)*60+ +p.minute}}
+function hours(){const D=T[L],n=mnl(),o=n.d<6&&n.m>=540&&n.m<1080;
+$('#hr').innerHTML=D.days.map((d,i)=>`<div class="hr${i===n.d?' now':''}"><span>${d}</span><span>${i<6?'9:00 AM – 6:00 PM':D.cl}</span></div>`).join('');
+const s=$('#stt');s.className='stt '+(o?'o':'c');s.textContent=o?D.open:D.shut}
+setInterval(hours,30000);
+
+function theme(){const h=document.documentElement,dk=h.dataset.theme?h.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;h.dataset.theme=dk?'light':'dark';try{localStorage.setItem('ng:t',h.dataset.theme)}catch(e){}}
+try{const t=localStorage.getItem('ng:t');if(t)document.documentElement.dataset.theme=t}catch(e){}
+$('#th').onclick=theme;$('#lg').onclick=()=>{L=L==='en'?'tl':'en';try{localStorage.setItem('ng:l',L)}catch(e){}lang()};
+$('#mb').onclick=e=>{const o=$('#nav').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)};$$('.nav a').forEach(a=>a.onclick=()=>{$('#nav').classList.remove('open');$('#mb').setAttribute('aria-expanded','false')});
+const rg=$('#rg');function shade(){document.documentElement.style.setProperty('--tooth',SH[rg.value-1]);$('#vn').textContent=rg.value}rg.oninput=shade;shade();
+
+const st=$('#stage');st.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect();st.style.setProperty('--rx',(-((e.clientY-r.top)/r.height-.5)*14)+'deg');st.style.setProperty('--ry',(((e.clientX-r.left)/r.width-.5)*18)+'deg')});st.addEventListener('pointerleave',()=>{st.style.setProperty('--rx','0deg');st.style.setProperty('--ry','0deg')});
+[[14,20,28,0],[78,12,22,.8],[86,58,26,1.5],[8,66,20,2],[52,4,18,1.1]].forEach(([x,y,s,d])=>{const e=document.createElement('span');e.className='sp';e.style.cssText=`left:${x}%;top:${y}%;width:${s}px;height:${s}px;animation-delay:${d}s`;e.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg>';st.append(e)});
+for(let i=0;i<7;i++){const b=document.createElement('span'),s=8+Math.random()*16;b.className='bub';b.style.cssText=`left:${8+i*13}%;width:${s}px;height:${s}px;animation-delay:${i*1.1}s;animation-duration:${6+i%3*2}s`;st.append(b)}
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,end=+el.dataset.n,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1200);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}));$$('[data-n]').forEach(e=>io.observe(e));
+
+const dt=$('#dt'),pad=n=>String(n).padStart(2,'0'),td=new Date();dt.min=td.getFullYear()+'-'+pad(td.getMonth()+1)+'-'+pad(td.getDate());
+$('#bf').addEventListener('submit',e=>{e.preventDefault();const D=T[L],g=id=>$('#'+id),v={nm:g('nm').value.trim(),ph:g('ph').value.replace(/[\s-]/g,''),dt:dt.value},er={};
+if(v.nm.length<2)er.nm=D.e1;if(!/^(09|\+639)\d{9}$/.test(v.ph))er.ph=D.e2;
+if(!v.dt||v.dt<dt.min)er.dt=D.e3;else if(new Date(v.dt+'T00:00').getDay()===0)er.dt=D.e4;
+['nm','ph','dt'].forEach(k=>{g('e-'+k).textContent=er[k]||'';er[k]?g(k).setAttribute('aria-invalid','true'):g(k).removeAttribute('aria-invalid')});
+const bad=Object.keys(er)[0];if(bad){g(bad).focus();return}
+let m=D.msg.replace('{s}',D['t'+(+g('sv2').value+1)]).replace('{d}',v.dt).replace('{t}',TM[g('tm').value]).replace('{n}',v.nm).replace('{p}',v.ph);const n=g('nt').value.trim();if(n)m+=' '+D.notePrefix+' '+n;
+g('rt').value=m;g('em').href='mailto:ngitidental@gmail.com?subject='+encodeURIComponent('Appointment request - Ngiti Dental')+'&body='+encodeURIComponent(m);g('rs').hidden=false;g('rs').scrollIntoView({block:'nearest'})});
+$('#cp').onclick=()=>{const t=$('#rt');(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>toast(T[L].ok)).catch(()=>{t.select();toast(T[L].sel)})};
+lang();
+</script>
+</body>
+</html>
